@@ -66,6 +66,33 @@ graph TD;
  npm insatll tough-cookie # 浏览器cookie
 ```
 
+## 离线快速开始
+
+本仓库是爬虫学习与实战示例集，各案例独立运行，不需要启动统一服务。下面只验证本地 XPath 解析，不必安装上面列出的其他案例依赖。
+
+实测组合：Linux x86_64、Python 3.11.18 和 `lxml==6.2.1`。请准备带 `venv` 和 `pip` 的 Python 3.11；以下命令使用 Bash，在仓库根目录执行，并使用尚未占用的同级目录存放虚拟环境：
+
+```bash
+python3.11 -m venv ../crawl-xpath-venv
+source ../crawl-xpath-venv/bin/activate
+python -m pip install 'lxml==6.2.1'
+```
+
+安装依赖需要可用的包源或本地缓存。安装完成后可断网，从仓库根目录运行示例，无需配置凭据：
+
+```bash
+(cd '基础篇/lxml&re' && python -B 'xpath基础.py')
+```
+
+脚本读取仓库自带的 `test.html`，不访问第三方站点、不写入数据文件。预期标准输出：
+
+```text
+['李清照', '王安石', '苏轼', '柳宗元']
+```
+
+- 若报 `ModuleNotFoundError: No module named 'lxml'`，用 `python -c 'import sys; print(sys.executable)'` 和 `python -m pip show lxml` 检查当前解释器和依赖。从仓库根目录重新激活虚拟环境、执行安装命令，再运行示例。
+- 若报无法读取 `./test.html`，用 `pwd` 和 `ls test.html` 检查工作目录。从仓库根目录重新执行上面的整条示例命令，让脚本在样本所在目录运行。
+
 ## 基础篇
 
 ### request篇
